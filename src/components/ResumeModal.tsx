@@ -93,7 +93,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onClose }) => {
               <span>{profile.location}</span>
               <span>{profile.email}</span>
               {profile.phone && <span>{profile.phone}</span>}
-              {profile.socials.slice(0, 3).map((s) => (
+              {profile.socials.filter((s) => !s.handle.startsWith('[')).slice(0, 3).map((s) => (
                 <span key={s.label}>{s.handle}</span>
               ))}
             </div>
