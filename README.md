@@ -1,40 +1,68 @@
-# Personal AI & Systems Engineering Portfolio
+# Laukik Rathod · Portfolio
 
-A formal, responsive portfolio featuring an interactive autonomous street-walker built with a 2D inverse-kinematics gait engine, a Pleurat-inspired project workspace, competitive programming progression chart, experience stories, interactive off-screen hobbies, and a recruiter FAQ.
+Source of my personal site. I'm an AI engineer from Pune and a B.TECH IT student at JSPM RSCOE. I build multilingual RAG, agent workflows and audit tooling, and I publish what doesn't work yet.
 
-## Running Locally
+The site tells that story in one scroll, with a page for each project, one for each hackathon, and a 3D book that holds the whole story.
+
+## What's in it
+
+| Route | What it is |
+| --- | --- |
+| `/` | Landing page: a 3D peak under a red sun, a street of project landmarks, then the chapters of the story |
+| `/work` and `/work/:project` | Build room with one case-study page per project: problem, before and after, live demo, architecture, known limits |
+| `/journey` | The path from a doctor plan to AI engineering |
+| `/hackathons` | Every hackathon and its result |
+| `/japan` | The next stop |
+| `/grimoire` | A 3D book that tells the story, with search and deep links |
+| `/arena` | The competitive side: live judge stats, the ICPC run, and a problem you can solve against the clock |
+| `/pitwall` | Live response times of my deployed apps, shown like an F1 timing screen |
+| `/me` | The person behind the work: a few small interactive pieces |
+
+Every project page lists its known limits next to its results.
+
+## Stack
+
+React 19 · TypeScript · Vite · Tailwind CSS 4 · three.js · GSAP · Lenis
+
+The 3D scenes (hero peak, project flight, grimoire) use three.js directly. The textures, terrain and book pages are drawn in code, so there are no image assets for them.
+
+## Run it
 
 ```bash
-npm install
-npm run dev
+npm install --legacy-peer-deps
+npm run dev          # http://localhost:3000
 ```
-
-Build for deployment (Netlify, Vercel, or GitHub Pages):
 
 ```bash
-npm run build
+npm run check        # types, unit tests and a production build
+node scripts/check.mjs --quick   # the same without the build
+npm run smoke        # opens every route in a real browser (needs the dev server)
 ```
 
-Run the walker gait & street unit tests:
+The smoke test uses Playwright. Add `--mobile` to run it at 390×844.
 
-```bash
-npx --yes tsx --test src/walker/gait.test.ts src/utils/street.test.ts
+## Project layout
+
+```
+src/
+  components/   header, hero, 3D peak, street strip
+  site/         the chapters of the landing page and their scroll effects
+  work/         build room, project pages, project data, 3D flight
+  grimoire/     the 3D book: story, page painting, engine, search
+  walker/       the illustrated street and the walking figure
+  hackathons/ journey/ japan/ arena/ pitwall/ me/   one folder per page
+  content.ts    profile and landing-page copy
+scripts/        check, smoke test, frame capture, model pipeline
+profile/        README for my GitHub profile
 ```
 
-## Editing Content
+To change the copy, start with `src/content.ts` for the landing page, `src/work/projects.ts` for projects and `src/hackathons/events.ts` for hackathons.
 
-All copy, bracketed placeholders (`[Your Name]`, `[University]`, etc.), projects, metrics, Codeforces rating series, experience items, off-screen hobbies, and recruiter FAQ entries live in a single file:
+## Notes
 
-- `src/content.ts`
+- Numbers on the site come from the projects' own evaluations. Anything I haven't measured stays out.
+- All art is original. No third-party characters or logos.
 
-Search for `[` in `src/content.ts` (and `index.html` for the `<title>` / meta description) to fill in your real details and replace sample project metrics.
+## Contact
 
-## Changing the Character's Colours
-
-In `src/content.ts`, edit the `walkerPalette` object:
-
-- `jacket` / `jacketShadow`: two-tone jacket colour
-- `pants` / `pantsShadow`: two-tone trouser colour
-- `sneakers` / `sneakerSole`: shoe upper and sole accent
-- `hair` / `hairHighlight`: hair crown and animated locks
-- `headphones` / `headphonesPad`: neck-worn headphones and earcup accent
+[rathodlaukik184@gmail.com](mailto:rathodlaukik184@gmail.com) · [GitHub](https://github.com/Laukikrathod2007) · [LinkedIn](https://www.linkedin.com/in/laukik-rathod-182337311/)
