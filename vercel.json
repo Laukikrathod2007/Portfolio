@@ -1,0 +1,1 @@
+{ "rewrites": [{ "source": "/(work|arena|journey|japan|hackathons|me|pitwall|grimoire)(/.*)?", "destination": "/index.html" }] }
