@@ -1,0 +1,482 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    /* One system for every story section */
+    --ink: #0F0F11;
+    --ink-2: #17171A;
+    --cream: #F4EFE6;
+    --accent: #FF3B2F;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #F4F4F2;
+    color: #1A1815;
+  }
+  /* Lenis drives scrolling when it's on; native smooth scroll would fight it */
+  html.lenis-on {
+    scroll-behavior: auto;
+  }
+
+  html.dark {
+    background-color: #0D0C14;
+    color: #EDEDEA;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-label {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle tactile paper/film grain (compositor-friendly static SVG noise) */
+.ambient-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+}
+
+/* SPACE 1: Hero & Living Promenade — Warm sunlit architectural atrium & summer sky horizon */
+.space-atrium {
+  /* graphite paper: no warm glows, one faint red bloom behind the headline, a fine ruled line */
+  background-color: #EDEDEA;
+  background-image:
+    radial-gradient(ellipse 60% 40% at 12% 4%, rgba(232, 44, 32, 0.05), transparent 66%),
+    radial-gradient(ellipse 70% 44% at 86% 10%, rgba(14, 14, 15, 0.035), transparent 66%),
+    linear-gradient(rgba(237, 237, 234, 0), rgba(237, 237, 234, 0)),
+    linear-gradient(to bottom, rgba(14, 14, 15, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 14px;
+}
+
+.dark .space-atrium {
+  background-color: #090A14;
+  background-image:
+    radial-gradient(ellipse 85% 50% at 22% -6%, rgba(255, 113, 72, 0.13), transparent 62%),
+    radial-gradient(ellipse 70% 45% at 84% 12%, rgba(62, 98, 198, 0.16), transparent 66%),
+    radial-gradient(ellipse 95% 36% at 50% 68%, rgba(255, 113, 72, 0.07), transparent 72%),
+    linear-gradient(to bottom, rgba(244, 240, 232, 0.02) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 14px;
+}
+
+/* SPACE 2: Work & Engineering Workbench — Crisp studio slate/amber drafting table */
+.space-workbench {
+  background-color: #F4EFE4;
+  background-image:
+    radial-gradient(ellipse 80% 46% at 50% 0%, rgba(245, 196, 105, 0.14), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 92% 85%, rgba(224, 91, 60, 0.045), transparent 68%);
+}
+
+.dark .space-workbench {
+  background-color: #0F0F1A;
+  background-image:
+    radial-gradient(ellipse 80% 48% at 50% 0%, rgba(245, 196, 105, 0.06), transparent 68%),
+    radial-gradient(ellipse 60% 42% at 88% 85%, rgba(255, 113, 72, 0.05), transparent 70%);
+}
+
+/* Dot matrix canvas for the workspace inspector */
+.workspace-dot-grid {
+  background-color: #FAF8F2;
+  background-image: radial-gradient(rgba(120, 113, 102, 0.22) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.dark .workspace-dot-grid {
+  background-color: #131320;
+  background-image: radial-gradient(rgba(244, 240, 232, 0.09) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* SPACE 3: Algorithms Observatory — Cool technical blueprint & telemetry slate */
+.space-observatory {
+  background-color: #ECEFF3;
+  background-image:
+    radial-gradient(ellipse 72% 55% at 76% 28%, rgba(45, 109, 168, 0.085), transparent 70%),
+    linear-gradient(to right, rgba(64, 86, 110, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(64, 86, 110, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 36px 36px, 36px 36px;
+}
+
+.dark .space-observatory {
+  background-color: #080E17;
+  background-image:
+    radial-gradient(ellipse 72% 55% at 76% 28%, rgba(74, 144, 226, 0.11), transparent 72%),
+    linear-gradient(to right, rgba(160, 190, 224, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(160, 190, 224, 0.032) 1px, transparent 1px);
+  background-size: 100% 100%, 36px 36px, 36px 36px;
+}
+
+/* SPACE 4: Experience Monograph — Quiet architectural gallery linen & charcoal */
+.space-monograph {
+  background-color: #FAF8F4;
+  background-image:
+    radial-gradient(ellipse 65% 45% at 15% 15%, rgba(217, 142, 26, 0.045), transparent 65%);
+}
+
+.dark .space-monograph {
+  background-color: #101018;
+  background-image:
+    radial-gradient(ellipse 65% 45% at 15% 15%, rgba(255, 113, 72, 0.045), transparent 65%);
+}
+
+/* SPACE 5: Off-Screen Atelier — Tactile warm craft studio (wood, washi, cotton rag) */
+.space-atelier {
+  background-color: #F3EDE1;
+  background-image:
+    radial-gradient(ellipse 68% 48% at 18% 20%, rgba(192, 128, 72, 0.095), transparent 68%),
+    radial-gradient(ellipse 58% 44% at 85% 80%, rgba(224, 91, 60, 0.065), transparent 68%);
+}
+
+.dark .space-atelier {
+  background-color: #141115;
+  background-image:
+    radial-gradient(ellipse 68% 48% at 18% 20%, rgba(245, 196, 105, 0.075), transparent 68%),
+    radial-gradient(ellipse 58% 44% at 85% 80%, rgba(255, 113, 72, 0.06), transparent 68%);
+}
+
+/* SPACE 6: Executive Briefing & Contact — Calm grounded dusk/parchment closure */
+.space-executive {
+  background-color: #F8F5EE;
+}
+
+.dark .space-executive {
+  background-color: #0B0B13;
+}
+
+/* Journey: panel and step entrances */
+@keyframes journey-panel-in {
+  from { opacity: 0; transform: translateY(18px) scale(0.985); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes journey-step-in {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: none; }
+}
+.journey-panel-in { animation: journey-panel-in 0.7s cubic-bezier(.2,.7,.2,1) both; }
+.journey-step-in { animation: journey-step-in 0.35s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .journey-panel-in, .journey-step-in { animation: none; }
+}
+
+@keyframes journey-scroll-cue {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+.journey-scroll-cue { animation: journey-scroll-cue 1.8s cubic-bezier(.6,0,.2,1) infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .journey-scroll-cue { animation: none; }
+}
+
+/* Story sections */
+@keyframes journey-pulse {
+  0%, 100% { transform: scale(0.85); opacity: 0.25; }
+  50% { transform: scale(1.15); opacity: 0.08; }
+}
+.journey-pulse { animation: journey-pulse 2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes case-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes case-rise { from { opacity: 0; transform: translateY(40px) scale(.98); } to { opacity: 1; transform: none; } }
+.case-fade { animation: case-fade .25s ease-out both; }
+.case-rise { animation: case-rise .45s cubic-bezier(.2,.8,.2,1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .journey-pulse, .case-fade, .case-rise { animation: none; }
+}
+
+.story-word { transition: color .2s linear; }
+.story-hl {
+  background-repeat: no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0 .08em;
+  border-radius: .08em;
+}
+
+.deck-card { transition: transform .55s cubic-bezier(.2,.8,.2,1), box-shadow .3s, opacity .3s; will-change: transform; }
+
+/* ===== "Receipts" design system: paper, ink, one red ===== */
+.bg-paper {
+  background-color: #EDEDEA;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+}
+.bg-ink {
+  background-color: #0E0E0F;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+}
+.font-jp {
+  font-family: 'Noto Serif JP', 'Yu Mincho', serif;
+}
+.receipt-paper {
+  background: #FBF8F1;
+  background-image: linear-gradient(180deg, rgba(0,0,0,0.035), transparent 18%, transparent 82%, rgba(0,0,0,0.03));
+  /* zigzag torn top and bottom */
+  -webkit-mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 14px 51% repeat-x,
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 14px 51% repeat-x;
+  mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 14px 51% repeat-x,
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 14px 51% repeat-x;
+}
+@keyframes receipt-led { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.receipt-led { animation: receipt-led 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .receipt-led { animation: none; } }
+
+/* Story sections */
+@keyframes heartbeat-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.heartbeat-in { animation: heartbeat-in .6s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes heartbeat-pulse { 0%, 100% { transform: scale(1); } 12% { transform: scale(1.14); } 24% { transform: scale(1); } 34% { transform: scale(1.08); } 46% { transform: scale(1); } }
+.heartbeat-pulse { display: inline-block; transform-origin: left center; animation: heartbeat-pulse .833s ease-out infinite; }
+@keyframes caret-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+.caret-blink { animation: caret-blink 1s steps(1) infinite; }
+@keyframes kiosk-step { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+.kiosk-step { animation: kiosk-step .35s ease-out both; }
+@keyframes journey-pulse {
+  0%, 100% { transform: scale(0.85); opacity: 0.25; }
+  50% { transform: scale(1.25); opacity: 0.08; }
+}
+.journey-pulse { animation: journey-pulse 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: reduce) {
+  .heartbeat-in, .heartbeat-pulse, .caret-blink, .kiosk-step, .journey-pulse { animation: none; }
+}
+
+/* Page transitions between the main site and the build room (View Transitions API) */
+::view-transition-old(root) { animation: vt-out .35s cubic-bezier(.4,0,.2,1) both; }
+::view-transition-new(root) { animation: vt-in .5s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes vt-out { to { opacity: 0; transform: scale(.985); filter: blur(4px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(18px); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+
+/* ---------- The Flight (build room entrance) ---------- */
+.flight-grain {
+  opacity: .1;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .55 0 0 0 0 .65 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.flight-next {
+  position: relative;
+  padding: 12px 40px 13px;
+  border: 1.5px solid #E9E4F2;
+  border-top: 0;
+  border-radius: 0 0 26px 26px;
+  background: #636887;
+  color: #F3EEE2;
+  font: 700 11px/1 "Plus Jakarta Sans", system-ui, sans-serif;
+  letter-spacing: .08em;
+  box-shadow: inset 0 0 0 3px #636887, inset 0 0 0 4.5px rgba(233,228,242,.55);
+  transition: background .2s, transform .2s;
+}
+.flight-next:hover { background: #737899; transform: translateY(2px); }
+.flight-hold {
+  width: 62px;
+  height: 62px;
+  border-radius: 999px;
+  background: #F3EEE2;
+  color: #2B2E45;
+  font: 700 12px/1 "Plus Jakarta Sans", system-ui, sans-serif;
+  box-shadow: 0 0 0 4px rgba(243,238,226,.35), 0 8px 24px rgba(20,30,60,.3);
+  transition: transform .2s, box-shadow .3s;
+}
+.flight-hold[data-on] { transform: scale(.9); box-shadow: 0 0 0 14px rgba(243,238,226,.25), 0 4px 14px rgba(20,30,60,.3); }
+.flight-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(243,238,226,.95);
+  color: #20233A;
+  font: 700 13px/1 "Bricolage Grotesque", system-ui, sans-serif;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(20,30,60,.25);
+  will-change: transform, opacity;
+}
+.flight-label b { font: 600 11.5px/1 "JetBrains Mono", monospace; margin-right: 6px; }
+.flight-pick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 8px 10px;
+  border-radius: 16px;
+  background: rgba(14,18,32,.42);
+  color: #F3EEE2;
+  border: 1.5px solid rgba(243,238,226,.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: background .25s, border-color .25s, transform .25s, box-shadow .25s;
+}
+.flight-pick > span:first-child {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: var(--c);
+  color: #14151C;
+  box-shadow: inset 0 -3px 0 rgba(0,0,0,.18);
+}
+.flight-pick:hover { border-color: rgba(243,238,226,.45); transform: translateY(-2px); }
+.flight-pick[data-on] {
+  background: rgba(14,18,32,.7);
+  border-color: var(--c);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 30%, transparent), 0 8px 26px color-mix(in srgb, var(--g) 35%, transparent);
+}
+
+/* ---------- Build room: the sky of your bird's world ---------- */
+.sky-page { background: linear-gradient(var(--sky-a), var(--sky-b) 70%); color: var(--ink); transition: background .6s, color .6s; }
+.sky-muted { color: var(--muted); }
+.sky-faint { color: var(--faint); }
+.sky-line { border-color: var(--line); }
+.sky-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.sky-header {
+  background: color-mix(in srgb, var(--sky-a) 78%, transparent);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.sky-btn { background: var(--ink); color: var(--sky-b); transition: transform .2s, opacity .2s; }
+.sky-btn:hover { transform: translateY(-1px); opacity: .9; }
+.sky-ghost { border: 1px solid var(--line); color: var(--ink); transition: background .2s, border-color .2s; }
+.sky-ghost:hover { background: var(--card); border-color: var(--faint); }
+.sky-input { background: var(--card); border: 1px solid var(--line); color: var(--ink); }
+.sky-input::placeholder { color: var(--faint); }
+.sky-input:focus { outline: none; border-color: var(--glow); box-shadow: 0 0 0 4px color-mix(in srgb, var(--glow) 22%, transparent); }
+.sky-cloud { position: absolute; left: 0; animation: sky-drift linear infinite; will-change: transform; }
+@keyframes sky-drift { from { transform: translateX(-45vw); } to { transform: translateX(110vw); } }
+.sky-layer { transform: translate3d(calc(var(--px, 0) * var(--d) * -1), calc(var(--py, 0) * var(--d) * -0.6), 0); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.sky-tile { position: relative; transform-style: preserve-3d; transition: transform .35s cubic-bezier(.2,.7,.2,1), opacity .4s, box-shadow .35s; }
+.sky-tile::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 0%), rgba(255,255,255,.22), transparent 45%);
+}
+.sky-tile:hover::after { opacity: 1; }
+.sky-tile:hover { box-shadow: 0 24px 60px -24px color-mix(in srgb, var(--a) 55%, transparent); }
+@media (prefers-reduced-motion: reduce) {
+  .sky-cloud { animation: none; }
+  .sky-layer, .sky-tile { transition: none; transform: none; }
+}
+
+/* ---------- Motion system (GSAP + Lenis) ---------- */
+html.lenis-on.lenis-stopped { overflow: hidden; }
+.lenis-on [data-lenis-prevent] { overscroll-behavior: contain; }
+.split-line { padding-bottom: 0.06em; }
+/* Landing hero: SplitText wraps each word in a mask; keep descenders visible */
+.hero-word { padding-bottom: 0.08em; margin-bottom: -0.08em; }
+@media (prefers-reduced-motion: no-preference) {
+  /* hide intro pieces until GSAP takes them, so nothing flashes before the animation */
+  html.lenis-on #top .hero-mark { transform: scaleX(0); }
+  /* the underline is drawn by GSAP; without JS it simply shows */
+}
+/* Section headlines: each word rises and untilts, staggered */
+.mask-line .mask-word {
+  transform: translateY(115%) rotate(4deg);
+  transform-origin: 0 100%;
+  transition: transform 1.05s cubic-bezier(.16,1,.3,1);
+  transition-delay: calc(var(--d, 0ms) + var(--i, 0) * 55ms);
+}
+.mask-line.is-on .mask-word { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .mask-line .mask-word { transform: none; transition: none; }
+}
+/* Seams between sections of different colours: a zero-height marker whose
+   curve hangs up over the bottom of the section above it. */
+.section-seam { position: relative; height: 0; z-index: 5; pointer-events: none; }
+.section-seam svg { position: absolute; left: 0; bottom: 0; width: 100%; height: clamp(70px, 11vw, 170px); display: block; }
+.section-seam path { fill: var(--seam); }
+/* The route rail: stations in the left margin, a red train between them. */
+.story-rail .story-tip { opacity: 0; transform: translate(-6px, -50%); transition: opacity .25s ease, transform .35s cubic-bezier(.2,.7,.2,1); }
+.story-rail .story-stop:hover .story-tip,
+.story-rail .story-stop:focus-visible .story-tip { opacity: 1; transform: translate(0, -50%); }
+.story-rail .story-stop:focus-visible > span:first-child { outline: 2px solid #FF3B2F; outline-offset: 3px; }
+.story-train { box-shadow: 0 0 0 4px rgba(255, 59, 47, .18), 0 0 18px rgba(255, 59, 47, .55); }
+.story-now { animation: story-now .6s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes story-now { from { opacity: 0; transform: translateY(10px); } }
+/* The cursor hint's red dot breathes so the eye finds it. */
+.cursor-hint-ping { animation: hint-ping 1.6s cubic-bezier(0,0,.2,1) infinite; }
+@keyframes hint-ping { 75%, 100% { transform: scale(2.2); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .story-now, .cursor-hint-ping { animation: none; }
+}
+/* HUD labels around the Work receipt: corner brackets, and leader lines that draw in on each project. */
+.hud-corner { position: absolute; width: 14px; height: 14px; border-color: rgba(14, 14, 15, .45); pointer-events: none; }
+.hud-row { animation: hud-in .6s cubic-bezier(.2,.7,.2,1) both; }
+.hud-row-2 { animation-delay: .9s; }
+.hud-row-3 { animation-delay: 1.05s; }
+.hud-line { transform-origin: left center; animation: hud-line .7s cubic-bezier(.2,.7,.2,1) .15s both; }
+.hud-row-2 .hud-line { animation-delay: .95s; }
+.hud-row-3 .hud-line { animation-delay: 1.1s; }
+.hud-corner { animation: hud-corner .5s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes hud-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes hud-line { from { transform: scaleX(0); } }
+@keyframes hud-corner { from { opacity: 0; transform: scale(1.6); } }
+/* Chapter openers: the outline ghost uses a stroke, so keep it crisp */
+.chapter-opener .co-ghost { -webkit-font-smoothing: antialiased; }
+@media (prefers-reduced-motion: reduce) {
+  .hud-row, .hud-line, .hud-corner { animation: none; }
+}
+/* Folder frames (KPR-inspired) for project screenshots: the top-left corner is a
+   raised tab, the top-right is cut at 45°, and the bottom-left is softly notched. */
+.folder-wrap { position: relative; }
+.folder-tab {
+  display: inline-flex; align-items: center; height: 34px; padding: 0 20px 0 18px;
+  background: var(--card-solid); color: var(--ink);
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 100%, 0 100%);
+  border-radius: 12px 0 0 0; margin-bottom: -1px; position: relative; z-index: 1;
+  box-shadow: inset 1px 1px 0 var(--line);
+}
+.folder-frame {
+  position: relative; overflow: hidden;
+  --cut: clamp(22px, 4vw, 54px);
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.folder-frame::after {
+  /* an accent line along the top edge, stopping where the corner is cut */
+  content: ''; position: absolute; left: 0; top: 0; height: 3px; width: calc(100% - var(--cut)); background: var(--accent, currentColor);
+}
+.folder-frame-sm { --cut: 14px; }
+.folder-frame-sm::after { height: 2px; }
+.folder-img { animation: folder-in .7s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes folder-in { from { opacity: 0; transform: scale(1.035); filter: blur(6px); } }
+.folder-thumb { transition: opacity .3s, transform .35s cubic-bezier(.2,.7,.2,1); }
+.folder-thumb:hover { opacity: 1 !important; transform: translateY(-3px); }
+.folder-thumb:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .folder-img { animation: none; } }
+/* Journey flight: the current stop's ring, and the card swapping in */
+.journey-ping { transform-box: fill-box; transform-origin: center; animation: journey-ping 1.8s cubic-bezier(0,0,.2,1) infinite; }
+@keyframes journey-ping { 0% { transform: scale(.5); opacity: 1; } 100% { transform: scale(2); opacity: 0; } }
+.journey-card { animation: journey-card .45s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes journey-card { from { opacity: 0; transform: translateY(10px); clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) { .journey-ping, .journey-card { animation: none; } }
+
+/* Landing: mist drifting over the foot of the peak, and the scroll cue */
+@keyframes peak-mist { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4%); } }
+.peak-mist { animation: peak-mist 9s ease-in-out infinite; }
+.peak-mist-b { animation-duration: 12s; animation-direction: reverse; }
+@keyframes scroll-dot { 0% { transform: translate(-50%, 0); opacity: 1; } 70% { transform: translate(-50%, 7px); opacity: 0; } 100% { opacity: 0; } }
+.scroll-dot { animation: scroll-dot 1.8s cubic-bezier(.6,0,.2,1) infinite; }
+@media (prefers-reduced-motion: reduce) { .peak-mist, .scroll-dot { animation: none; } }
