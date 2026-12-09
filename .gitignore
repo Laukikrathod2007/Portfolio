@@ -1,0 +1,19 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+.deploy/
+models-raw/
+
+scripts/readme/.cache/
+
+# screenshots and scratch from browser checks
+.playwright-mcp/
+_shots/
+# frozen copies of the site before experiments (see snapshots/README.md)
+snapshots/
