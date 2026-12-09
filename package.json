@@ -1,14 +1,17 @@
 {
-  "name": "react-example",
+  "name": "laukik-rathod-portfolio",
+  "description": "Portfolio of Laukik Rathod, an AI engineer from Pune: multilingual RAG, agent workflows and audit tooling.",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
     "preview": "vite preview",
-    "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "clean": "rm -rf dist",
+    "lint": "tsc --noEmit",
+    "check": "node scripts/check.mjs",
+    "smoke": "node scripts/smoke.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
